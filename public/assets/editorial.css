@@ -1,0 +1,105 @@
+/* Hallmark · EDAPS Fashion · redesign of About and information pages · source: supplied WordPress export and saved live captures */
+/* Critique: the imported Elementor spacing fragmented the story, and placeholder policy copy did not describe this store. */
+/* Waiver: editorial spacing follows the supplied page photography and text measure, so some gaps do not use a rigid 4px scale. */
+:root{--editorial-quiet:#f3f4f4;--editorial-rule:#d9dcde;--editorial-accent:var(--accent-primary)}
+
+/* The public layout owns one header and footer. This corrects the old homepage opacity override and the oversized tablet logo. */
+.is-home .site-header{position:absolute;inset:0 0 auto;height:100px;background:transparent;color:var(--white)}
+.is-home .brand img{width:52px;height:52px;filter:invert(1);opacity:1}
+.is-home .header-actions{color:var(--white)}
+@media (min-width:768px) and (max-width:1024px){
+  body:not(.is-home) .site-header{height:130px}
+  body:not(.is-home) .brand{flex:0 0 90px}
+  body:not(.is-home) .brand img{width:84px;height:84px}
+  body:not(.is-home) .header-inner{justify-content:initial;gap:24px}
+}
+
+/* About: the photographs and copy are the original EDAPS material, composed as one editorial story. */
+.content-about-us{max-width:1410px;padding-top:110px;padding-bottom:110px}
+.content-about-us .legacy-section{margin:0 0 92px;gap:50px}
+.content-about-us .legacy-section:first-child{max-width:1060px;margin-bottom:50px}
+.content-about-us .legacy-section:first-child h1{max-width:1040px;margin:0;color:var(--ink);font-size:clamp(38px,4.2vw,62px);line-height:1.08;letter-spacing:-.03em}
+.content-about-us .legacy-section:first-child h1,.content-about-us .legacy-section:nth-child(3) h2,.editorial-page .editorial-heading h1{text-wrap:balance}
+.content-about-us .legacy-section:nth-child(2){display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,.88fr);align-items:end;gap:48px}
+.content-about-us .legacy-section:nth-child(2) .legacy-column{min-width:0}
+.content-about-us .legacy-section:nth-child(2) .legacy-image{display:block;width:100%;object-fit:cover}
+.content-about-us .legacy-section:nth-child(2) .legacy-column:first-child .legacy-image{aspect-ratio:1/1}
+.content-about-us .legacy-section:nth-child(2) .legacy-column:last-child .legacy-image{aspect-ratio:3/4}
+.content-about-us .legacy-section:nth-child(3){display:grid;grid-template-columns:190px minmax(0,1fr);gap:85px;max-width:1090px;margin-inline:auto;align-items:start}
+.content-about-us .legacy-section:nth-child(3) .legacy-column:first-child{position:relative}
+.content-about-us .legacy-section:nth-child(3) .legacy-column:first-child::before{content:"";position:absolute;top:8px;left:0;width:155px;height:155px;background:url('/media/marvace/icon.png') center/contain no-repeat;clip-path:circle(29% at 50% 50%);pointer-events:none}
+.content-about-us .legacy-section:nth-child(3) .legacy-column:first-child .legacy-image{width:155px;height:155px;object-fit:contain;margin-top:8px;mask-image:radial-gradient(circle,transparent 0 28%,var(--ink) 30%);transform-origin:center;animation:about-orbit-clockwise 18s linear infinite}
+@keyframes about-orbit-clockwise{to{transform:rotate(360deg)}}
+.content-about-us .legacy-section:nth-child(3) h2{font-size:clamp(43px,4vw,58px);line-height:1.08;margin:0 0 27px}
+.content-about-us .legacy-section:nth-child(3) .legacy-text{max-width:830px;font-size:19px;line-height:1.75}
+.content-about-us .legacy-section:nth-child(3) .legacy-text p{margin-bottom:20px}
+.content-about-us .legacy-section:nth-child(3) .legacy-text:nth-of-type(2){margin:36px 0;border-block:1px solid var(--editorial-rule);padding:18px 0}
+.content-about-us .legacy-section:nth-child(3) .legacy-text:nth-of-type(2) p{margin:0;font-size:18px;line-height:1.5;font-weight:700;text-transform:uppercase}
+.content-about-us .legacy-section:nth-child(4){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:80px;align-items:center;margin:0}
+.content-about-us .legacy-section:nth-child(4) .legacy-image{max-height:800px;object-fit:contain}
+.content-about-us .legacy-section:nth-child(4) .legacy-column:last-child{max-width:510px;font-size:22px;line-height:1.65}
+.content-about-us .legacy-section:nth-child(4) .legacy-column:last-child img{max-width:190px;margin-top:30px}
+
+/* Store information pages share the same page rhythm and hero fade used by the homepage slides. */
+.editorial-page{max-width:1100px;padding-top:100px;padding-bottom:120px}
+.editorial-heading{margin-bottom:44px}
+.editorial-brand{font-size:14px;font-weight:700;margin-bottom:15px;color:var(--ink)}
+.editorial-page .editorial-heading h1{font-size:clamp(42px,5vw,68px);line-height:1.08;letter-spacing:-.03em;max-width:940px;margin:0 0 35px}
+.editorial-rule{display:block;width:94px;height:3px;background:var(--editorial-accent)}
+.editorial-page .content-body{max-width:850px;font-size:17px;line-height:1.8}
+.editorial-page .content-body>h2{font-size:28px;line-height:1.2;margin:55px 0 18px;padding-top:25px;border-top:1px solid var(--editorial-rule)}
+.editorial-page .content-body>p{margin-bottom:20px}
+.editorial-page .content-body a{text-decoration:underline;text-underline-offset:3px}
+.editorial-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding:34px 38px;background:var(--editorial-quiet);margin-bottom:55px}
+.editorial-intro p{font-size:21px;line-height:1.55;margin:0;max-width:660px}
+.editorial-intro a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;padding:10px 20px;border:1px solid var(--deep);font-size:14px;font-weight:700;text-decoration:none!important}
+.editorial-intro a:hover{background:var(--deep);color:var(--white)}
+.editorial-intro a:active{background:var(--black);color:var(--white)}
+.content-frequently-asked-questions .content-body>h2{margin-bottom:0}
+.content-frequently-asked-questions details{border-bottom:1px solid var(--editorial-rule);padding:0 6px}
+.content-frequently-asked-questions details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:72px;font-weight:700;font-size:18px;line-height:1.35}
+.content-frequently-asked-questions details summary::-webkit-details-marker{display:none}
+.content-frequently-asked-questions details summary::after{content:'+';font-size:27px;font-weight:400;line-height:1;flex:none}
+.content-frequently-asked-questions details[open] summary::after{content:'−'}
+.content-frequently-asked-questions details p{max-width:700px;margin:0 0 26px;color:var(--ink)}
+.content-frequently-asked-questions details summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@keyframes edaps-hero-fade{from{opacity:0}to{opacity:1}}
+.content-about-us .legacy-section,.editorial-page .editorial-heading,.editorial-page .content-body{animation:edaps-hero-fade .45s ease both}
+
+@media (max-width:1024px){
+  .content-about-us{padding-top:70px}
+  .content-about-us .legacy-section:nth-child(2){gap:24px}
+  .content-about-us .legacy-section:nth-child(3){grid-template-columns:125px minmax(0,1fr);gap:35px}
+  .content-about-us .legacy-section:nth-child(3) .legacy-column:first-child .legacy-image{width:110px;height:110px}
+  .content-about-us .legacy-section:nth-child(3) .legacy-column:first-child::before{width:110px;height:110px}
+  .content-about-us .legacy-section:nth-child(4){gap:35px}
+}
+@media (max-width:767px){
+  .content-about-us{padding-top:48px;padding-bottom:65px}
+  .content-about-us .legacy-section{margin-bottom:52px}
+  .content-about-us .legacy-section:first-child{margin-bottom:36px}
+  .content-about-us .legacy-section:first-child h1{font-size:clamp(30px,8vw,40px);line-height:1.1}
+  .content-about-us .legacy-section:nth-child(2){grid-template-columns:minmax(0,1fr);gap:24px}
+  .content-about-us .legacy-section:nth-child(2) .legacy-column{margin:0}
+  .content-about-us .legacy-section:nth-child(3){grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:58px}
+  .content-about-us .legacy-section:nth-child(3) .legacy-column{margin:0}
+  .content-about-us .legacy-section:nth-child(3) .legacy-column:first-child .legacy-image{width:110px;height:110px;margin:0 0 5px}
+  .content-about-us .legacy-section:nth-child(3) .legacy-column:first-child::before{top:0}
+  .content-about-us .legacy-section:nth-child(3) h2{font-size:44px;margin:0 0 19px}
+  .content-about-us .legacy-section:nth-child(3) .legacy-text{font-size:17px;line-height:1.75}
+  .content-about-us .legacy-section:nth-child(3) .legacy-text:nth-of-type(2){margin:27px 0;padding:15px 0}
+  .content-about-us .legacy-section:nth-child(3) .legacy-text:nth-of-type(2) p{font-size:16px;line-height:1.55}
+  .content-about-us .legacy-section:nth-child(4){grid-template-columns:minmax(0,1fr);gap:24px}
+  .content-about-us .legacy-section:nth-child(4) .legacy-column{margin:0}
+  .content-about-us .legacy-section:nth-child(4) .legacy-column:last-child{padding:0;font-size:18px;line-height:1.7}
+  .editorial-page{padding-top:55px;padding-bottom:75px}
+  .editorial-heading{margin-bottom:32px}
+  .editorial-page .editorial-heading h1{font-size:clamp(36px,9vw,50px);margin-bottom:26px}
+  .editorial-page .content-body{font-size:16px;line-height:1.75}
+  .editorial-page .content-body>h2{font-size:24px;margin-top:42px}
+  .editorial-intro{grid-template-columns:minmax(0,1fr);gap:25px;padding:27px 23px;margin-bottom:40px}
+  .editorial-intro p{font-size:18px}
+  .editorial-intro a{justify-self:start}
+  .content-frequently-asked-questions details summary{min-height:67px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.content-about-us .legacy-section,.content-about-us .legacy-section:nth-child(3) .legacy-column:first-child .legacy-image,.editorial-page .editorial-heading,.editorial-page .content-body{animation:none}}

@@ -1,0 +1,7 @@
+<h2>Visible page sections</h2><p>These fields control the Elementor-backed sections shown on the public page. Upload images in the <a href="/admin/media/">media library</a>, then choose their local paths below.</p>
+<datalist id="content-media-paths"><?php foreach ($media as $image): ?><option value="<?= e($image['path']) ?>"><?= e($image['title']) ?></option><?php endforeach; ?></datalist>
+<?php foreach ($structuredFields as $field): $index=(int)$field['index']; ?><fieldset><legend><?= e(ucwords(str_replace('-',' ',$field['type']))) ?> section</legend>
+<?php if ($field['type']==='heading'): ?><label>Heading<input name="sections[<?= $index ?>][title]" value="<?= e($field['title']) ?>" maxlength="500" required></label>
+<?php elseif ($field['type']==='text-editor'): ?><label>Text and safe HTML<textarea name="sections[<?= $index ?>][editor]" rows="8"><?= e($field['editor']) ?></textarea></label>
+<?php elseif ($field['type']==='image'): ?><label>Image path<input name="sections[<?= $index ?>][image]" value="<?= e($field['image']) ?>" list="content-media-paths" required></label><label>Alternative text<input name="sections[<?= $index ?>][alt]" value="<?= e($field['alt']) ?>" maxlength="500"></label>
+<?php elseif ($field['type']==='button'): ?><label>Button text<input name="sections[<?= $index ?>][text]" value="<?= e($field['text']) ?>" maxlength="190" required></label><label>Link on this site<input name="sections[<?= $index ?>][link]" value="<?= e($field['link']) ?>" required></label><?php endif; ?></fieldset><?php endforeach; ?>

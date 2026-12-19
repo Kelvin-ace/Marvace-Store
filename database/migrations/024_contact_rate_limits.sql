@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS contact_rate_limits (
+ bucket_hash CHAR(64) PRIMARY KEY,
+ attempt_count INT UNSIGNED NOT NULL DEFAULT 0,
+ window_start TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

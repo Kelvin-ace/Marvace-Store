@@ -1,0 +1,58 @@
+import puppeteer from '../.audit-tools/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import {writeFile,unlink} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+import {randomBytes} from 'node:crypto';
+
+const base='http://127.0.0.1:8086';
+const suffix=randomBytes(6).toString('hex');
+const email=`media-browser-${suffix}@example.test`,password=`MediaTest!${randomBytes(12).toString('hex')}`;
+const title=`Media browser ${suffix}`;
+const fixture=resolve('storage/audit/local/media-browser-test.png');
+await writeFile(fixture,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/T1sAAAAASUVORK5CYII=','base64'));
+const browser=await puppeteer.launch({executablePath:process.env.EDAPS_BROWSER||'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',headless:true,args:['--no-sandbox']});
+let mediaId=0;const uploadedPaths=[];
+try {
+ const page=await browser.newPage();
+ await page.goto(base+'/my-account/',{waitUntil:'domcontentloaded'});
+ await page.type('form[action="/account/register/"] input[name="name"]','Media Browser Test');
+ await page.type('form[action="/account/register/"] input[name="email"]',email);
+ await page.type('form[action="/account/register/"] input[name="password"]',password);
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.click('form[action="/account/register/"] button')]);
+ execFileSync('php',['bin/promote-admin.php',email],{stdio:'ignore'});
+ await page.goto(base+'/admin/media/',{waitUntil:'domcontentloaded'});
+ await page.$eval('form[action="/admin/media/"]',()=>{}).catch(()=>{});
+ const upload=await page.$('form input[name="action"][value="upload"]');
+ const uploadForm=await upload.evaluateHandle(e=>e.form);
+ await (await uploadForm.asElement().$('input[name="image"]')).uploadFile(fixture);
+ await uploadForm.asElement().$eval('input[name="title"]',(e,value)=>e.value=value,title);
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),uploadForm.asElement().$eval('button',e=>e.click())]);
+ await page.goto(base+'/admin/media/?s='+encodeURIComponent(title),{waitUntil:'domcontentloaded'});
+ let article=await page.$('.media-grid article');if (!article) throw new Error('Uploaded media missing');
+ mediaId=Number(await article.$eval('input[name="id"]',e=>e.value));
+ uploadedPaths.push(await article.$eval('small',e=>e.textContent.match(/\/media\/uploads\/\S+/)?.[0]||''));
+ const replaceForm=await article.$('form input[name="action"][value="replace"]');
+ const replace=await replaceForm.evaluateHandle(e=>e.form);
+ await (await replace.asElement().$('input[name="replacement"]')).uploadFile(fixture);
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),replace.asElement().$eval('button',e=>e.click())]);
+ await page.goto(base+'/admin/media/?s='+encodeURIComponent(title),{waitUntil:'domcontentloaded'});
+ article=await page.$('.media-grid article');if (!article) throw new Error('Replaced media missing');
+ const newId=Number(await article.$eval('input[name="id"]',e=>e.value));
+ if(newId!==mediaId) throw new Error('Replacement changed media ID');
+ uploadedPaths.push(await article.$eval('small',e=>e.textContent.match(/\/media\/uploads\/\S+/)?.[0]||''));
+ if(uploadedPaths[0]===uploadedPaths[1]) throw new Error('Replacement did not change path');
+ page.on('dialog',dialog=>dialog.accept());
+ const deleteButton=await article.$('form input[name="action"][value="delete"]');
+ const deleteForm=await deleteButton.evaluateHandle(e=>e.form);
+ await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),deleteForm.asElement().$eval('button',e=>e.click())]);
+ await page.goto(base+'/admin/media/?s='+encodeURIComponent(title),{waitUntil:'domcontentloaded'});
+ if(await page.$('.media-grid article')) throw new Error('Deleted media remains visible');
+ mediaId=0;
+ console.log('PASS: browser admin image upload, replacement, and deletion');
+} finally {
+ await browser.close();
+ const sql=`DELETE FROM audit_log WHERE actor_user_id=(SELECT id FROM users WHERE email='${email}'); DELETE FROM media WHERE id=${mediaId}; DELETE FROM users WHERE email='${email}';`;
+ execFileSync('C:\\xampp\\mysql\\bin\\mysql.exe',['-u','root','edaps_custom_dev','-e',sql],{stdio:'ignore'});
+ for(const mediaPath of uploadedPaths) if(/^\/media\/uploads\/\d{4}\/\d{2}\/[a-f0-9]{32}\.png$/.test(mediaPath)) await unlink(resolve('public'+mediaPath)).catch(()=>{});
+ await unlink(fixture).catch(()=>{});
+}

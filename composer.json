@@ -1,0 +1,9 @@
+{
+  "name": "edaps/fashion-store",
+  "description": "Independent PHP reconstruction of EDAPS Fashion",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "symfony/mailer": "^7.4"
+  }
+}

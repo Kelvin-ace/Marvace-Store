@@ -1,0 +1,1 @@
+ALTER TABLE coupons ADD COLUMN reserved_count INT UNSIGNED NOT NULL DEFAULT 0 AFTER usage_count;
