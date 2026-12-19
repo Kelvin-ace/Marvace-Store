@@ -177,8 +177,9 @@ body .product-grid .product-card-body small{max-width:100%}
 .mv-promos a:last-child strong{font-size:7vw}
 @media(max-width:700px){.mv-promos a:last-child strong{font-size:14vw}}
 .lux-footer{--gold:#ff710c;color:#fafafa;background:#080808;font:400 1.42vw/1.28 "Century Gothic",Arial,sans-serif}
-.lux-links{display:grid;grid-template-columns:32% 24.3% 26.6% 17.1%;padding:3.8vw 6.2vw 5vw;background:#090909 url(/media/marvace/footer.webp) center bottom/100% 100% no-repeat}
-.lux-logo{display:block;width:21.5vw;filter:hue-rotate(11deg)}
+.lux-links{display:grid;grid-template-columns:32% 24.3% 26.6% 17.1%;padding:3.8vw 6.2vw 5vw;background:#090909;position:relative;isolation:isolate}
+.lux-links::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/media/marvace/footer.webp) center bottom/100% 100% no-repeat;mask-image:linear-gradient(90deg,transparent 54%,black 71%),linear-gradient(black 50%,transparent 70%)}
+.lux-logo{display:block;width:16vw;filter:hue-rotate(11deg)}
 .lux-contact p{margin:1.2vw 0 2vw;color:#ccc;font-size:1.32vw}
 .lux-contact address{display:grid;gap:.55vw;font:inherit;font-size:1.19vw}
 .lux-contact address>*{display:flex;gap:1.85vw;align-items:center}
@@ -200,9 +201,10 @@ body .product-grid .product-card-body small{max-width:100%}
 .lux-footer a:hover,.lux-footer a:focus-visible{color:var(--gold);border-color:var(--gold);text-decoration:none}
 @media(max-width:980px){
 .lux-footer{font-size:15px}
-.lux-links{grid-template-columns:1fr 1.25fr .72fr;padding:36px 5vw 50px;gap:24px 12px;background-size:100% 48%;background-color:#0a0a0a}
+.lux-links{grid-template-columns:1fr 1.25fr .72fr;padding:36px 5vw 50px;gap:24px 12px;background-color:#0a0a0a}
+.lux-links::before{top:52%}
 .lux-contact{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.lux-logo{width:220px}
+.lux-logo{width:165px}
 .lux-contact p,.lux-contact address{font-size:15px}
 .lux-contact address{grid-column:2;grid-row:1/3;gap:9px}
 .lux-contact i{width:32px}
@@ -216,7 +218,8 @@ body .product-grid .product-card-body small{max-width:100%}
 .lux-legal{padding-block:24px}
 }
 @media(max-width:650px){
-.lux-links{display:flex;flex-wrap:wrap;gap:20px 0;background-size:auto 36%;background-position:68% bottom}
+.lux-links{display:flex;flex-wrap:wrap;gap:20px 0;padding-bottom:85px}
+.lux-links::before{top:64%;background-size:auto 100%;background-position:right bottom;mask-image:linear-gradient(90deg,transparent 45%,black 90%)}
 .lux-contact{display:block;width:100%;padding-bottom:26px;border-bottom:1px solid #444}
 .lux-contact p{margin:16px 0 24px}
 .lux-contact address>*{gap:16px}
@@ -232,7 +235,6 @@ body .product-grid .product-card-body small{max-width:100%}
 .lux-legal a+a{margin-left:14px}
 }
 
-@media(max-width:650px){.lux-links{background-position:68% calc(100% + 65px);padding-bottom:85px}}
 .pd-path{font:13px/1.5 var(--font);color:#666;margin-bottom:25px}
 .pd-path a{margin-right:6px;color:#111}
 body .product-page .product-top{display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:start}

@@ -50,11 +50,10 @@
       </address>
       <div class="lux-social">
         <?php foreach ($socialLinks as $network=>$url):
-          if ($network==='pinterest' && $url==='#') continue;
+          if ($network==='youtube' || ($network==='pinterest' && $url==='#')) continue;
           $label=$network==='x'?'X':ucfirst($network);
           if ($url!=='#'): ?><a href="<?= e($url) ?>" target="_blank" rel="noopener noreferrer" aria-label="<?= e($label) ?>"><?php else: ?><span aria-hidden="true"><?php endif; ?>
           <?php if ($network==='x'): ?><svg viewBox="0 0 24 24"><path d="M2 2h6l14 20h-6z" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M21 2 3 22" stroke="currentColor" stroke-width="2"/></svg>
-          <?php elseif ($network==='youtube'): ?><svg viewBox="0 0 24 24"><rect y="4" width="24" height="16" rx="5"/><path d="M10 8v8l6-4Z" fill="#111"/></svg>
           <?php elseif ($network==='tiktok'): ?><svg viewBox="0 0 24 24"><path d="M14 2h4c0 3 2 5 5 5v4a10 10 0 0 1-5-2v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3Z"/></svg>
           <?php else: ?><img src="/assets/icons/<?= e($network==='facebook'?'facebook-f':$network) ?>.svg" alt=""><?php endif; ?>
           <?= $url==='#'?'</span>':'</a>' ?>
